@@ -10,8 +10,8 @@ struct Args {
     #[arg(help = "The input image file to convert")]
     input: String,
 
-    #[arg(help = "The output converted image file")]
-    output: String,
+    #[arg(help = "The output converted image file", required_unless_present = "print_format", conflicts_with = "print_format")]
+    output: Option<String>,
 
     // TODO: make this a value enum to show possible image formats?
     #[arg(
@@ -20,6 +20,9 @@ struct Args {
         help = "The output image format for files supporting compression"
     )]
     format: Option<String>,
+
+    #[arg(long = "print-format", help = "Print the format of the input image")]
+    print_format: bool,
 
     #[arg(
         long = "no-mipmaps",
@@ -31,9 +34,15 @@ struct Args {
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();
     let input = Path::new(&args.input);
-    let output = Path::new(&args.output);
 
     let input_image = ImageFile::from_file(input)?;
+
+    if args.print_format {
+        println!("{:?}", input_image.image_format());
+        return Ok(());
+    }
+
+    let output = Path::new(args.output.as_deref().unwrap());
 
     let format = args
         .format

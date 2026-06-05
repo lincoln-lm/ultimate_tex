@@ -24,6 +24,9 @@ Bntx:
 `ultimate_tex_cli chara_0_captain_01.bntx img.png`  
 `ultimate_tex_cli img.png chara_0_captain_01.bntx --format BC7RgbaUnorm --no-mipmaps`  
 
+Print format of image:  
+`ultimate_tex_cli --report-format texture.bntx`  
+
 ## ultimate_tex_lib
 A library for conversion functionality shared between the GUI and CLI programs.
 
